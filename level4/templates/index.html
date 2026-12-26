@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medical Camp Registration Portal</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<nav><a href="#home">Home</a><a href="#camps">Camp Details</a><a href="#register">Registration</a><a href="#contact">Contact</a></nav>
+<section id="home"><h1>Medical Camp Registration Portal</h1>
+<p>Our medical camps bring free basic health check-ups closer to the community, helping people spot health problems early. Choose a camp and register in a minute.</p></section>
+<section id="camps"><h2>Camp Details</h2><div class="camps">
+{% for name, date, place in camps %}<article class="camp"><h3>{{name}}</h3><p>Date: {{date}}<br>Location: {{place}}</p></article>
+{% endfor %}</div></section>
+<section id="register"><h2>Registration</h2>
+{% if message %}<p class="ok" role="status">{{message}}</p>{% endif %}
+{% if errors %}<div class="err" role="alert">{% for e in errors %}<div>{{e}}</div>{% endfor %}</div>{% endif %}
+<form method="post" action="/register#register">
+<label>Full name <input name="name" required maxlength="60" value="{{data.name}}"></label>
+<label>Age <input name="age" type="number" required min="1" max="120" value="{{data.age}}"></label>
+<label>Contact number (10 digits) <input name="phone" type="tel" required pattern="[0-9]{10}" value="{{data.phone}}"></label>
+<label>Camp <select name="camp" required><option value="">Select a camp</option>
+{% for c in camps %}<option {% if data.camp==c[0] %}selected{% endif %}>{{c[0]}}</option>{% endfor %}</select></label>
+<button>Register</button>
+</form></section>
+<section id="contact"><h2>Contact</h2><p>Email: campdesk@example.com<br>Phone: add your number here</p></section>
+
+</body>
+</html>
